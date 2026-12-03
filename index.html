@@ -288,7 +288,7 @@
 
       /* Gallery — صورة واجهة الوكالة فقط */
       .gallery{display:grid;grid-template-columns:1fr;gap:16px;max-width:860px;margin:0 auto}
-      .facade-single img{height:auto;max-height:640px;object-fit:cover;object-position:center 38%}
+      .g-item.facade-single img{width:100%;height:auto;max-height:none;object-fit:contain;object-position:center center}
       .g-item{margin:0;background:#fff;border-radius:26px;padding:10px;box-shadow:var(--shadow)}
       .g-item img{width:100%;height:250px;object-fit:cover;border-radius:18px}
       .g-item figcaption{display:flex;align-items:center;gap:11px;padding:13px 8px 6px}
@@ -416,7 +416,7 @@
         .visit,.hours-layout,.gallery{grid-template-columns:1fr}
         .palette{grid-template-columns:1fr 1fr}
         .g-item img{height:230px}
-        .facade-single img{height:auto;max-height:520px}
+        .g-item.facade-single img{height:auto;max-height:none}
         section{padding-top:54px}
         .cta{padding:30px 24px}
         .nav-status small{display:none}
@@ -888,20 +888,6 @@
           </figure>
         </div>
 
-        <div class="palette" role="list" aria-label="ألوان هوية الوكالة" style="grid-template-columns:repeat(3,1fr)">
-          <div class="swatch" role="listitem">
-            <div class="fill fill-navy"></div>
-            <div class="meta"><b>الأزرق — لون التطبيق</b><span>#0D62D6</span></div>
-          </div>
-          <div class="swatch" role="listitem">
-            <div class="fill fill-orange"></div>
-            <div class="meta"><b>الأصفر — لمسة التطبيق</b><span>#FFD400</span></div>
-          </div>
-          <div class="swatch" role="listitem">
-            <div class="fill fill-sand"></div>
-            <div class="meta"><b>الأبيض</b><span>#FFFFFF</span></div>
-          </div>
-        </div>
       </section>
 
       <!-- ================= IDENTIFY YOUR NEED ================= -->
