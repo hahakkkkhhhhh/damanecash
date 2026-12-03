@@ -247,6 +247,23 @@
       .tags span{background:var(--blue-tint);border-radius:999px;padding:3px 12px;font-size:13.5px;font-weight:700;color:var(--blue-dark)}
       .tags span.hl{background:var(--yellow-soft);color:var(--yellow-dark)}
 
+      /* Partners & network — أسماء الشركاء كنصوص في لوحة بيضاء */
+      .partners-panel{background:#fff;border-radius:26px;padding:30px 28px 26px;box-shadow:var(--shadow)}
+      .partners-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px}
+      .pgroup h3{font-size:18.5px;font-weight:900;color:var(--blue-dark);display:flex;align-items:center;gap:10px;margin-bottom:13px}
+      .pgroup h3 .p-ic{width:38px;height:38px;border-radius:12px;background:var(--blue-tint);color:var(--blue);display:grid;place-items:center;flex:none}
+      .pgroup h3 .p-ic svg{width:19px;height:19px}
+      .pgroup:nth-child(2) h3 .p-ic{background:var(--yellow-soft);color:var(--yellow-dark)}
+      .pgroup:nth-child(3) h3 .p-ic{background:var(--blue-tint-2);color:var(--blue-dark)}
+      .p-chips{display:flex;flex-wrap:wrap;gap:8px}
+      .p-chips span{background:var(--blue-tint);border-radius:12px;padding:7px 13px;font-size:14.5px;font-weight:700;color:var(--blue-dark);line-height:1.5}
+      .p-chips span b{font-family:"Cairo",sans-serif;font-weight:900;letter-spacing:.2px}
+      .p-chips span small{display:block;font-size:12px;font-weight:500;color:var(--ink-soft);line-height:1.4}
+      .p-chips span.hl{background:var(--yellow-soft);color:var(--yellow-dark)}
+      .pgroup .p-note{margin:11px 0 0;font-size:13.5px;color:var(--ink-soft);line-height:1.8}
+      .pgroup .p-note b{color:var(--blue-dark)}
+      @media (max-width:860px){.partners-grid{grid-template-columns:1fr}}
+
       /* Admin documents panel — بطاقة بيضاء */
       .admin-panel{margin-top:16px;background:#fff;border-radius:26px;padding:28px 26px 24px;box-shadow:var(--shadow)}
       .admin-panel h3{font-size:21px;font-weight:900;color:var(--blue-dark)}
@@ -436,6 +453,7 @@
         <div class="nav-links">
           <a href="#hours">أوقات العمل</a>
           <a href="#services">الخدمات</a>
+          <a href="#partners">شركاؤنا</a>
           <a href="#account">الحساب والبطاقات</a>
           <a href="#docs">الوثائق الرسمية</a>
           <a href="#gallery">واجهة الوكالة</a>
@@ -517,7 +535,7 @@
                 </div>
                 <div class="app-list-label"><span>خدمات الوكالة</span><a href="#services">شوف كلشي</a></div>
                 <div class="app-list">
-                  <div class="app-row"><span class="ar-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span><b>تحويل دولي</b><span>Western Union · MoneyGram · Ria</span></span><span class="ar-tag">فوري</span></div>
+                  <div class="app-row"><span class="ar-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span><b>تحويل دولي</b><span>Western Union · MoneyGram · Ria · Remitly · TapTap Send</span></span><span class="ar-tag">فوري</span></div>
                   <div class="app-row"><span class="ar-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span><b>الوثائق الرسمية</b><span>CNSS · جواز السفر · CNIE · الرسم العقاري</span></span><span class="ar-tag">عندنا</span></div>
                   <div class="app-row"><span class="ar-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span><b>حجوزات السفر</b><span>تذاكر الطائرة وCTM لجميع المدن</span></span><span class="ar-tag">حجز فوري</span></div>
                 </div>
@@ -541,6 +559,10 @@
         <span class="p-name">WESTERN <i>UNION</i></span><span class="p-dot"></span>
         <span class="p-name">MONEY<i>GRAM</i></span><span class="p-dot"></span>
         <span class="p-name">RIA</span><span class="p-dot"></span>
+        <span class="p-name">REMITLY</span><span class="p-dot"></span>
+        <span class="p-name">AL ANSARI <i>EXCHANGE</i></span><span class="p-dot"></span>
+        <span class="p-name">DIRHAM <i>EXPRESS</i></span><span class="p-dot"></span>
+        <span class="p-name">TAPTAP <i>SEND</i></span>
         <span class="p-label">وزيد التحويل الوطني لجميع المدن المغربية</span>
       </div>
     </div>
@@ -607,7 +629,7 @@
         <div class="feat">
           <div class="f-text">
             <h3>تحويل فوري للأموال</h3>
-            <p>صيفط وتسلّم الفلوس في الحين، في أي بلاصة في المغرب وإلى الخارج. سواء لعائلتك داخل البلاد، أو حوالة جاية من الخارج عبر Western Union وMoneyGram وRia — كلشي كيتم بسهولة وبأمان، وبلا ما تخرج من حيّك.</p>
+            <p>صيفط وتسلّم الفلوس في الحين، في أي بلاصة في المغرب وإلى الخارج. سواء لعائلتك داخل البلاد، أو حوالة جاية من الخارج عبر Western Union وMoneyGram وRia وRemitly وAl Ansari Exchange وDirham Express وTapTap Send — كلشي كيتم بسهولة وبأمان، وبلا ما تخرج من حيّك.</p>
             <a class="f-link" href="tel:+212693287017">اتصل بنا للاستفسار <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></a>
           </div>
           <div class="tile-panel" aria-hidden="true">
@@ -672,9 +694,9 @@
             <p>إرسال واستقبال الحوالات بسرعة وأمان، داخل المغرب وإلى الخارج، عبر شبكة ضمان كاش وشركائها الدوليين.</p>
             <ul class="svc-list">
               <li><span><b>تحويل وطني</b> — لجميع المدن المغربية</span></li>
-              <li><span><b>تحويل دولي</b> — Western Union · MoneyGram · Ria</span></li>
+              <li><span><b>تحويل دولي</b> — <span class="lat">Western Union · MoneyGram · Ria · Remitly · Al Ansari Exchange · Dirham Express · TapTap Send</span></span></li>
             </ul>
-            <div class="tags"><span>وطني</span><span>دولي</span><span>استقبال فوري</span></div>
+            <div class="tags"><span>وطني</span><span>دولي</span><span>استقبال فوري</span><span>7 شركاء دوليين</span></div>
           </article>
 
           <article class="svc" id="account">
@@ -697,11 +719,14 @@
             <h3>الفواتير والتعبئة والضرائب</h3>
             <p>خلّص فواتيرك وعبّي هاتفك في دقائق، بلا طوابير وبلا ما تدور بين الوكالات.</p>
             <ul class="svc-list">
-              <li><span><b>فواتير الماء والكهرباء</b></span></li>
+              <li><span><b>فواتير الماء والكهرباء</b> — <span class="lat">SRM</span> لجميع جهات المغرب</span></li>
               <li><span><b>تعبئة الهاتف والإنترنت</b> — جميع الشبكات</span></li>
-              <li><span><b>أداء الضرائب</b> والرسوم</span></li>
+              <li><span><b>أداء الضرائب</b> والغرامات والرسوم الجمركية — الخزينة العامة</span></li>
+              <li><span><b>الضريبة السنوية على السيارات</b> — <span class="lat">Vignette (TSAV)</span></span></li>
+              <li><span><b>شحن Jawaz</b> — الطرق السيارة بالمغرب <span class="lat">Autoroutes du Maroc</span></span></li>
+              <li><span><b>أداءات Fatourati</b> — بالمرجع</span></li>
             </ul>
-            <div class="tags"><span>ماء وكهرباء</span><span>تعبئة الهاتف</span><span>إنترنت</span><span>ضرائب</span></div>
+            <div class="tags"><span><span class="lat">SRM</span></span><span>ماء وكهرباء</span><span>تعبئة الهاتف</span><span>ضرائب</span><span><span class="lat">Vignette</span></span><span><span class="lat">Jawaz</span></span><span><span class="lat">Fatourati</span></span></div>
           </article>
 
           <article class="svc">
@@ -711,10 +736,11 @@
             <h3>الخدمات الإدارية والوثائق</h3>
             <p>كنعاونوك في طلب وتتبّع أهم الوثائق والخدمات الإدارية، وكنوفرو عليك التنقل والانتظار.</p>
             <ul class="svc-list">
-              <li><span><b>خدمات CNSS</b> — الضمان الاجتماعي</span></li>
+              <li><span><b>خدمات CNSS</b> — الضمان الاجتماعي، ومنها التأمين الاختياري <span class="lat">ASVI</span></span></li>
               <li><span><b>طلب جواز السفر</b> <span class="lat">Passport</span></span></li>
               <li><span><b>طلب البطاقة الوطنية</b> <span class="lat">CNIE</span></span></li>
               <li><span><b>استخراج الرسم العقاري</b> <span class="lat">Titre Foncier</span></span></li>
+              <li><span><b>رسوم التسجيل OFPPT</b> ومصاريف الدراسة <span class="lat">Lycée Lyautey (Eduka)</span></span></li>
             </ul>
             <div class="tags"><span><span class="lat">CNSS</span></span><span>جواز السفر</span><span><span class="lat">CNIE</span></span><span>الرسم العقاري</span></div>
           </article>
@@ -724,12 +750,13 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
             </div>
             <h3>حجوزات السفر</h3>
-            <p>احجز رحلتك من عندنا مباشرة — بالطائرة داخل المغرب وخارجه، أو بالحافلة مع CTM لجميع الوجهات.</p>
+            <p>احجز رحلتك من عندنا مباشرة — بالطائرة داخل المغرب وخارجه، أو بالحافلة مع CTM وMarkoub لجميع الوجهات.</p>
             <ul class="svc-list">
-              <li><span><b>حجز تذاكر الطائرة</b></span></li>
+              <li><span><b>حجز تذاكر الطائرة</b> — منها <span class="lat">Air Arabia</span></span></li>
               <li><span><b>حجز تذاكر CTM</b> — لجميع المدن</span></li>
+              <li><span><b>شراء تذاكر Markoub</b> — حافلات ونقل بين المدن</span></li>
             </ul>
-            <div class="tags"><span>تذاكر الطائرة</span><span><span class="lat">CTM</span></span><span>حجز فوري</span></div>
+            <div class="tags"><span>تذاكر الطائرة</span><span><span class="lat">Air Arabia</span></span><span><span class="lat">CTM</span></span><span><span class="lat">Markoub</span></span><span>حجز فوري</span></div>
           </article>
 
           <article class="svc">
@@ -773,6 +800,73 @@
           </div>
         </div>
 
+      </section>
+
+      <!-- ================= PARTNERS & NETWORK — أسماء الشركاء والخدمات ================= -->
+      <section aria-labelledby="partners-title" id="partners">
+        <div class="sec-head">
+          <h2 id="partners-title">شركاؤنا <span class="accent">وشبكة الأداء</span></h2>
+          <p>هادو هما الشركاء والخدمات اللي تقدر تستافد منهم مباشرة عند شباك الوكالة — من الحوالات الدولية حتى فواتير جهتك وأداءاتك اليومية.</p>
+        </div>
+
+        <div class="partners-panel">
+          <div class="partners-grid">
+
+            <div class="pgroup">
+              <h3><span class="p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>شركاء الحوالة من الخارج</h3>
+              <div class="p-chips">
+                <span class="hl"><b class="lat">Western Union</b></span>
+                <span class="hl"><b class="lat">MoneyGram</b></span>
+                <span class="hl"><b class="lat">Ria Money Transfer</b></span>
+                <span><b class="lat">Remitly</b></span>
+                <span><b class="lat">Al Ansari Exchange</b><small>الأنصاري للصرافة</small></span>
+                <span><b class="lat">Dirham Express</b></span>
+                <span><b class="lat">TapTap Send</b><small>استلام نقدي — Cash Pickup</small></span>
+              </div>
+              <p class="p-note">استقبل حوالتك من أي بلاد في العالم وتسلّمها نقداً عند الشباك، أو صيفط لعائلتك في الخارج — بلا حساب بنكي وبلا تعقيدات.</p>
+            </div>
+
+            <div class="pgroup">
+              <h3><span class="p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6"/><path d="M9 11h6"/></svg></span>فواتير الماء والكهرباء — SRM</h3>
+              <div class="p-chips">
+                <span><b class="lat">SRM</b><small>الشركات الجهوية متعددة الخدمات</small></span>
+                <span><b class="lat">Fatourati</b><small>أداء بالمرجع</small></span>
+                <span><b class="lat">Pay Express</b></span>
+              </div>
+              <p class="p-note">كنخلصو فواتير <b>SRM</b> لجميع جهات المغرب: طنجة-تطوان-الحسيمة · الرباط-سلا-القنيطرة · الدار البيضاء-سطات · فاس-مكناس · مراكش-آسفي · سوس-ماسة · الشرق · بني ملال-خنيفرة · درعة-تافيلالت · كلميم-واد نون · العيون-الساقية الحمراء · الداخلة-وادي الذهب — بما فيها المناطق اللي كانت تابعة لـONEE والراديات (RADEET، RADEEC، RADEEF، RADEEL…) وLYDEC.</p>
+            </div>
+
+            <div class="pgroup">
+              <h3><span class="p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg></span>محافظ وأداءات يومية</h3>
+              <div class="p-chips">
+                <span><b class="lat">Orange Money</b><small>إيداع وسحب</small></span>
+                <span><b class="lat">Waly Cash</b><small>سابقاً WAFR — تجميع نقدي</small></span>
+                <span><b class="lat">Damane Collect</b><small>Cash Collect</small></span>
+                <span><b class="lat">Express Relais</b><small>Cash Collect</small></span>
+                <span><b class="lat">Chari Money</b><small>إيداع وسحب</small></span>
+                <span><b class="lat">Yassir</b><small>إيداع وسحب</small></span>
+                <span><b class="lat">MDJS</b><small>شحن وسحب حساب الألعاب</small></span>
+                <span><b class="lat">More Technologies</b><small>شحن الألعاب</small></span>
+                <span><b class="lat">Avito</b><small>أداء المشتريات</small></span>
+              </div>
+            </div>
+
+            <div class="pgroup">
+              <h3><span class="p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg></span>ضرائب ورسوم وخدمات رسمية</h3>
+              <div class="p-chips">
+                <span><b>الخزينة العامة للمملكة</b><small>الضرائب والغرامات والجمارك والضرائب غير المباشرة</small></span>
+                <span><b class="lat">Vignette (TSAV)</b><small>الضريبة السنوية على السيارات — المديرية العامة للضرائب</small></span>
+                <span><b class="lat">CNSS — ASVI</b><small>التأمين الاختياري للخواص</small></span>
+                <span><b class="lat">Autoroutes du Maroc</b><small>شحن Jawaz</small></span>
+                <span><b class="lat">OFPPT</b><small>رسوم التسجيل</small></span>
+                <span><b class="lat">Lycée Lyautey</b><small>مصاريف الدراسة عبر Eduka</small></span>
+                <span><b class="lat">RMA</b><small>اكتتاب منتجات التأمين</small></span>
+                <span><b class="lat">beIN</b><small>أداء الاشتراك</small></span>
+              </div>
+            </div>
+
+          </div>
+        </div>
       </section>
 
       <!-- ================= GALLERY — واجهة الوكالة فقط ================= -->
