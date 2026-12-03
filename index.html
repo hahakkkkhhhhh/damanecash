@@ -33,8 +33,10 @@
         --shadow:0 18px 40px rgba(3,32,84,.28);
         --shadow-sm:0 10px 26px rgba(3,32,84,.18);
       }
-      *{box-sizing:border-box}
+      *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
       html{scroll-behavior:smooth}
+      section[id],article[id]{scroll-margin-top:118px}
+      button,a{-webkit-tap-highlight-color:transparent}
       body{
         margin:0;color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:17px;line-height:1.7;overflow-x:hidden;
         background-color:var(--blue);
@@ -58,7 +60,7 @@
         position:sticky;top:0;z-index:60;background:rgba(8,63,143,.92);
         backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.18);
       }
-      .topnav .wrap{display:flex;align-items:center;gap:26px;min-height:74px}
+      .topnav .wrap{display:flex;align-items:center;gap:26px;min-height:74px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
       .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
       .brand .mark{
         width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;color:var(--blue-dark);
@@ -122,7 +124,7 @@
         position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;
         padding:56px 0 64px;
       }
-      .hero-status{display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:800;box-shadow:var(--shadow-sm);margin-bottom:22px;color:var(--blue-dark)}
+      .hero-status{display:inline-flex;align-items:center;flex-wrap:wrap;gap:9px;background:#fff;border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:800;box-shadow:var(--shadow-sm);margin-bottom:22px;color:var(--blue-dark);max-width:100%}
       .hero-status .dot{width:10px;height:10px;border-radius:50%;flex:none}
       .hero-status.open{color:var(--blue-dark)}
       .hero-status.open .dot{background:var(--green);box-shadow:0 0 0 4px rgba(34,197,94,.30),0 0 12px 3px rgba(34,197,94,.55)}
@@ -348,7 +350,7 @@
       .hours-side .note{font-size:14.5px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:14px}
       .hours-side .note strong{color:var(--blue)}
       .hours-table{background:var(--surface);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
-      .day-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line)}
+      .day-row{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;padding:14px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
       .day-row:last-child{border-bottom:none}
       .day-row .day{font-weight:700;display:flex;align-items:center;gap:10px}
       .today-badge{display:none;background:var(--yellow);color:var(--blue-dark);font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px}
@@ -406,39 +408,140 @@
       .mobile-bar a.wa{background:var(--yellow);color:var(--blue-dark)}
       .mobile-bar a.dir{background:var(--blue-tint);color:var(--blue-dark)}
 
-      @media (max-width:1020px){
-        .nav-links{display:none}
-        .services{grid-template-columns:1fr 1fr}
+      /* ============ RESPONSIVE — مصمم للهاتف والتابلت والحاسوب ============
+         الحاسوب الكبير: شبكات واسعة من 3 أعمدة.
+         التابلت (≤1020): القائمة تولي سطر ثاني قابل للتمرير، والشبكات 2 أعمدة.
+         الهاتف (≤640): كلشي عمود واحد، أزرار كبيرة للمس، وشريط سفلي سريع. */
+
+      /* شاشات كبيرة بزاف: نوسعو الحاوية شوية باش ما يبقاش المحتوى مضغوط في الوسط */
+      @media (min-width:1440px){
+        .wrap{max-width:1280px}
+        body{font-size:18px}
       }
-      @media (max-width:860px){
-        .hero-grid{grid-template-columns:1fr;gap:26px;padding:30px 0 56px}
+
+      /* تابلت أفقي / لابتوب صغير */
+      @media (max-width:1180px){
+        .services{gap:14px}
+        .svc{padding:24px 20px 20px}
+      }
+      @media (max-width:1020px){
+        /* القائمة ما كتختفيش: كتولي سطر ثاني أفقي قابل للتمرير باللمس */
+        .topnav .wrap{gap:10px 18px;min-height:0}
+        .nav-links{
+          display:flex;order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;
+          margin-inline-start:0;padding:2px 2px 6px;gap:6px;
+          scrollbar-width:none;-webkit-overflow-scrolling:touch;
+        }
+        .nav-links::-webkit-scrollbar{display:none}
+        .nav-links a{flex:none;white-space:nowrap;background:rgba(255,255,255,.10);padding:9px 14px}
+        .nav-end{margin-inline-start:auto}
+        section[id],article[id]{scroll-margin-top:132px}
+        .services{grid-template-columns:1fr 1fr}
+        /* الهيرو: النص فوق والهاتف تحت، في الوسط */
+        .hero-grid{grid-template-columns:1fr;gap:34px;padding:38px 0 58px}
+        .hero-grid>div:not(.brand-banner):not(.hero-visual){max-width:640px}
         .hero-visual{min-height:0}
         .paycard{display:none}
+        .checks{max-width:640px}
+      }
+
+      /* تابلت عمودي */
+      @media (max-width:860px){
         .feat,.need{grid-template-columns:1fr;gap:26px}
         .feat .f-text{max-width:none}
+        .feat{margin-bottom:44px}
         .admin-grid{grid-template-columns:1fr 1fr}
         .visit,.hours-layout,.gallery{grid-template-columns:1fr}
         .palette{grid-template-columns:1fr 1fr}
         .g-item img{height:230px}
         .g-item.facade-single img{height:auto;max-height:none}
         section{padding-top:54px}
-        .cta{padding:30px 24px}
+        .cta{padding:30px 24px;margin-top:54px}
         .nav-status small{display:none}
+        .partners-panel{padding:24px 20px 20px}
+        .banner img{height:clamp(200px,42vw,320px)}
+        .need-photo img{height:320px}
       }
+
+      /* هاتف */
       @media (max-width:640px){
         .mobile-bar{display:grid}
-        body{padding-bottom:86px}
-        .services{grid-template-columns:1fr}
-        .checks{grid-template-columns:1fr}
+        body{padding-bottom:88px;font-size:16px;line-height:1.75}
+        .wrap{padding:0 16px}
+        section{padding-top:46px}
+        .sec-head{margin-bottom:26px}
+        .sec-head p{font-size:16px}
+        .services{grid-template-columns:1fr;gap:14px}
+        .svc{padding:22px 18px 18px;border-radius:22px}
+        .checks{grid-template-columns:1fr;gap:8px;margin-top:20px}
         .brand-banner{padding:14px 12px;border-radius:20px}
         .brand-banner img{width:min(330px,88%)}
-        .hero-actions .btn{flex:1 1 44%;padding:11px 10px;font-size:15px}
-        .nav-status{display:none}
-        .brand .bname span{display:none}
-        .day-row{padding:13px 16px}
-        .day-row .slots{font-size:14.5px}
+        .hero-grid{padding:20px 0 40px;gap:22px}
+        .hero-status{margin-bottom:16px}
+        .hero h1{font-size:clamp(30px,9vw,38px)}
+        .hero .tagline{font-size:16.5px;line-height:1.85}
+        .hero-status{border-radius:20px;padding:9px 14px;font-size:13.5px;line-height:1.6}
+        .hero-status .sep{display:none}
+        .hero-status .loc{flex-basis:100%}
+        .hero-actions{gap:10px;margin-top:24px}
+        .hero-actions .btn{flex:1 1 44%;padding:11px 10px;font-size:15px;min-height:50px}
+        .phone{width:min(300px,86vw);border-width:7px;border-radius:38px}
+        .partners{padding:2px 12px 4px}
+        .partners .wrap{gap:8px 16px;padding:13px 14px;border-radius:18px}
+        .partners .p-name{font-size:15.5px}
+        .tile-panel{padding:16px;border-radius:22px}
+        .tile-grid{gap:9px}
+        .tile{padding:14px 10px 12px;border-radius:16px}
+        .tile b{font-size:14.5px}
+        .tile span{font-size:12.5px}
+        .tile .t-ic{width:46px;height:46px;border-radius:14px;margin-bottom:8px}
+        .hours-side{padding:22px 18px;border-radius:22px}
+        .hours-table{border-radius:22px}
+        .big-status{font-size:16.5px;padding:13px 15px;flex-wrap:wrap}
+        /* صف اليوم: الاسم فوق والأوقات تحت — بلا ضغط ولا تجاوز */
+        .day-row{flex-direction:column;align-items:flex-start;padding:12px 16px;gap:3px}
+        .day-row .slots{font-size:14.5px;text-align:start;line-height:1.9}
+        .admin-panel{padding:22px 18px 18px;border-radius:22px}
+        .partners-panel{padding:22px 16px 18px;border-radius:22px}
+        .pgroup h3{font-size:17px}
+        .p-chips span{font-size:13.5px;padding:6px 11px}
+        .visit-card{padding:22px 18px;border-radius:22px}
+        .visit-card .row-btns .btn{flex:1 1 40%}
+        .cta{padding:26px 20px;border-radius:22px;gap:16px}
+        .cta .row-btns{width:100%}
+        .cta .row-btns .btn{flex:1 1 42%}
+        .g-item{padding:8px;border-radius:22px}
+        .g-item figcaption{flex-wrap:wrap}
+        .acc summary{font-size:16.5px;padding:16px 4px}
+        .acc .acc-body{font-size:15.5px}
+        .nav-cta{min-height:44px;padding:8px 14px;font-size:14.5px}
+        .brand-logo{height:42px}
+        .nav-status{padding:6px 10px;font-size:13px}
+        footer{font-size:14px;padding-bottom:30px}
       }
-      @media (max-width:480px){.admin-grid{grid-template-columns:1fr}}
+
+      /* هاتف صغير */
+      @media (max-width:480px){
+        .admin-grid{grid-template-columns:1fr 1fr;gap:9px}
+        .admin-item{padding:14px 10px 12px;border-radius:16px}
+        .admin-item b{font-size:14.5px}
+        .admin-item span{font-size:12px}
+        .hero-actions .btn{flex:1 1 44%}
+        .cta .row-btns .btn{flex:1 1 100%}
+        .visit-card .row-btns .btn{flex:1 1 100%}
+        .nav-status{display:none}
+        .app-quick{gap:6px}
+        .aq .aq-ic{height:46px;border-radius:13px}
+        .app-row .ar-tag{display:none}
+      }
+      @media (max-width:380px){
+        .wrap{padding:0 12px}
+        .tile-grid{grid-template-columns:1fr}
+        .admin-grid{grid-template-columns:1fr}
+        .mobile-bar a{font-size:13px}
+        .brand-logo{height:38px}
+        .nav-cta{font-size:13.5px;padding:8px 11px}
+      }
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
         .btn,.acc summary .chev{transition:none}
