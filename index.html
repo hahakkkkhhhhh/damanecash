@@ -357,6 +357,10 @@
       .day-row .slots{color:var(--ink-soft);font-size:15.5px;text-align:left}
       .day-row .slots b{color:var(--ink);font-weight:700}
       .day-row.friday .day{color:var(--blue)}
+      .day-row.closed-day{background:#fdf3f3}
+      .day-row.closed-day .day{color:var(--red-dark)}
+      .day-row.closed-day .slots{color:var(--red-dark);font-weight:800}
+      .day-row.closed-day.today{background:var(--yellow-soft)}
 
       /* Visit — بطاقات بيضاء */
       .visit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -502,7 +506,7 @@
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>فتح الحساب مجاناً</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>تسيير بسيط وسريع</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>خدمة آمنة وموثوقة</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>متوفرة 7 أيام في الأسبوع</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>متوفرة 6 أيام في الأسبوع</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>بطاقة سحب من الشبابيك الآلية</li>
               <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>+12 خدمة في شباك واحد</li>
             </ul>
@@ -583,8 +587,8 @@
               <span class="dot"></span>
               <span data-status-text>…</span>
             </div>
-            <p>المحل خدام على فترتين في النهار: فترة صباحية حتى <b class="time">15:00</b> وفترة مسائية من <b class="time">17:00</b> حتى <b class="time">21:00</b> — ما عدا الجمعة.</p>
-            <p class="note"><strong>يوم الجمعة:</strong> توقيت خاص بسبب صلاة الجمعة (<span class="time">09:30 – 13:00</span> · <span class="time">15:00 – 21:00</span>). وقد تتغيّر الأوقات في العطل الرسمية — اتصل بنا للتأكد قبل ما تجي.</p>
+            <p>المحل خدام من الاثنين إلى السبت على فترتين في النهار: فترة صباحية حتى <b class="time">15:00</b> وفترة مسائية من <b class="time">17:00</b> حتى <b class="time">21:00</b> — ما عدا الجمعة. <b>يوم الأحد مغلق.</b></p>
+            <p class="note"><strong>يوم الجمعة:</strong> توقيت خاص بسبب صلاة الجمعة (<span class="time">09:30 – 13:00</span> · <span class="time">15:00 – 21:00</span>). <strong>يوم الأحد:</strong> الوكالة مغلقة طوال اليوم. وقد تتغيّر الأوقات في العطل الرسمية — اتصل بنا للتأكد قبل ما تجي.</p>
           </div>
 
           <div class="hours-table" role="table" aria-label="جدول أوقات العمل الأسبوعي">
@@ -612,9 +616,9 @@
               <span class="day">السبت <span class="today-badge">اليوم</span></span>
               <span class="slots"><b class="time">09:30 – 15:00</b> · <b class="time">17:00 – 21:00</b></span>
             </div>
-            <div class="day-row" data-day="0" role="row">
+            <div class="day-row closed-day" data-day="0" role="row">
               <span class="day">الأحد <span class="today-badge">اليوم</span></span>
-              <span class="slots"><b class="time">09:30 – 15:00</b> · <b class="time">17:00 – 21:00</b></span>
+              <span class="slots">مغلق</span>
             </div>
           </div>
         </div>
@@ -1000,7 +1004,12 @@
         // Each slot is [openMinutes, closeMinutes] from midnight.
         var REGULAR = [[570, 900], [1020, 1260]];   // 09:30–15:00, 17:00–21:00
         var FRIDAY  = [[570, 780], [900, 1260]];    // 09:30–13:00, 15:00–21:00
-        function slotsFor(day) { return day === 5 ? FRIDAY : REGULAR; }
+        var CLOSED  = [];                          // الأحد: مغلق طوال اليوم
+        var DAY_NAMES = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+        function slotsFor(day) {
+          if (day === 0) return CLOSED;
+          return day === 5 ? FRIDAY : REGULAR;
+        }
 
         function fmt(mins) {
           var h = Math.floor(mins / 60), m = mins % 60;
@@ -1042,8 +1051,17 @@
             if (next !== null) {
               detail = "يفتح على الساعة " + fmt(next);
             } else {
-              var tomorrow = slotsFor((now.day + 1) % 7);
-              detail = "يفتح غداً على الساعة " + fmt(tomorrow[0][0]);
+              // Find the next day that is not closed (Sunday is closed all day).
+              for (var d = 1; d <= 7; d++) {
+                var nd = (now.day + d) % 7;
+                var nslots = slotsFor(nd);
+                if (nslots.length) {
+                  detail = (slots.length === 0 ? "مغلق اليوم · " : "") +
+                    (d === 1 ? "يفتح غداً" : "يفتح يوم " + DAY_NAMES[nd]) +
+                    " على الساعة " + fmt(nslots[0][0]);
+                  break;
+                }
+              }
             }
           }
 
