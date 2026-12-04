@@ -344,6 +344,39 @@
       .salaf-note{margin:18px 0 0;font-size:14px;color:var(--ink-soft);line-height:1.85;background:var(--yellow-soft);border-radius:14px;padding:13px 16px}
       .salaf-note b{color:var(--yellow-dark)}
       .salaf-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+      .salaf-table td.tot{font-family:"Cairo",sans-serif;font-weight:900;color:var(--blue-dark);white-space:nowrap}
+      .salaf-table td.extra{font-family:"Cairo",sans-serif;font-weight:900;color:#d92b1f;white-space:nowrap}
+      /* حاسبة كلفة الكريدي ضمان سلف — نفس أسلوب حاسبة رسوم التحويل */
+      .salaf-calc{margin-top:16px;background:var(--blue-tint);border-radius:20px;padding:20px}
+      .salaf-calc-intro{margin:0 0 14px;font-size:15px;color:var(--ink-soft);line-height:1.8}
+      .salaf-calc-intro b{color:var(--blue-dark)}
+      .salaf-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+      .salaf-opt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:14px 10px 12px;cursor:pointer;font-family:"Tajawal",sans-serif;text-align:center;transition:border-color .15s ease,background .15s ease}
+      .salaf-opt b{display:block;font-family:"Cairo",sans-serif;font-size:19px;font-weight:900;color:var(--blue-dark);line-height:1.4}
+      .salaf-opt span{display:block;font-size:13.5px;font-weight:700;color:var(--ink-soft);line-height:1.5;margin-top:2px}
+      .salaf-opt:hover{border-color:var(--blue)}
+      .salaf-opt.on{border-color:var(--blue-dark);background:var(--blue-dark)}
+      .salaf-opt.on b{color:#fff}
+      .salaf-opt.on span{color:var(--yellow)}
+      .salaf-result{background:var(--blue-dark);color:#fff;border-radius:18px;padding:22px 20px;display:flex;flex-direction:column;gap:10px}
+      .salaf-result .sr-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15.5px}
+      .salaf-result .sr-row span{color:rgba(255,255,255,.82)}
+      .salaf-result .sr-row b{font-family:"Cairo",sans-serif;font-weight:900;white-space:nowrap}
+      .salaf-result .sr-monthly{border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:12px}
+      .salaf-result .sr-monthly b{font-size:28px;color:var(--yellow)}
+      .salaf-result .sr-extra{background:rgba(255,255,255,.10);border-radius:14px;padding:13px 15px;margin-top:2px}
+      .salaf-result .sr-extra b{font-size:21px;color:var(--yellow)}
+      .salaf-result .sr-formula{font-size:13.5px;color:rgba(255,255,255,.75);line-height:1.6}
+      .salaf-calc-note{margin:14px 0 0;font-size:14px;color:var(--ink-soft);line-height:1.85;background:var(--yellow-soft);border-radius:14px;padding:13px 16px}
+      .salaf-calc-note b{color:var(--yellow-dark)}
+      @media (max-width:640px){.salaf-calc{padding:16px 14px}.salaf-opts{grid-template-columns:1fr}.salaf-opt{display:flex;align-items:baseline;justify-content:center;gap:10px}.salaf-result .sr-monthly b{font-size:24px}
+        .salaf-table{box-shadow:none;border-radius:0;overflow:visible}
+        .salaf-table thead{display:none}
+        .salaf-table tbody{display:grid;gap:10px}
+        .salaf-table tr{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+        .salaf-table td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 12px;text-align:left}
+        .salaf-table td::before{content:attr(data-label);font-weight:800;color:var(--ink-soft);font-size:13px;text-align:right}
+      }
       @media (max-width:860px){.salaf-stats{grid-template-columns:1fr 1fr}.salaf-cols{grid-template-columns:1fr}.salaf-steps{grid-template-columns:1fr 1fr}}
       @media (max-width:640px){.salaf-card{padding:22px 16px 18px;border-radius:22px}.salaf-logo img{height:44px}.salaf-table th,.salaf-table td{padding:9px 10px;font-size:13.5px}.salaf-stats{gap:9px}.salaf-stat b{font-size:16.5px}}
       @media (max-width:380px){.salaf-steps{grid-template-columns:1fr}}
@@ -1225,14 +1258,32 @@
           <h4 class="salaf-h"><span class="p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg></span>أمثلة الأقساط الشهرية</h4>
           <table class="salaf-table" aria-label="أمثلة أقساط كريدي ضمان سلف">
             <thead>
-              <tr><th>مبلغ الكريدي</th><th>المدة</th><th>القسط الشهري</th></tr>
+              <tr><th>مبلغ الكريدي</th><th>المدة</th><th>القسط الشهري</th><th>المجموع في النهاية</th><th>الزيادة فوق المبلغ الأصلي</th></tr>
             </thead>
             <tbody>
-              <tr><td>5.000 درهم</td><td>12 شهراً</td><td class="mnt">456,25 درهم</td></tr>
-              <tr><td>10.000 درهم</td><td>24 شهراً</td><td class="mnt">467,04 درهم</td></tr>
-              <tr><td>20.000 درهم</td><td>24 شهراً</td><td class="mnt">933,04 درهم</td></tr>
+              <tr><td data-label="مبلغ الكريدي">5.000 درهم</td><td data-label="المدة">12 شهراً</td><td class="mnt" data-label="القسط الشهري">456,25 درهم</td><td class="tot" data-label="المجموع في النهاية">5.475,00 درهم</td><td class="extra" data-label="الزيادة فوق المبلغ الأصلي">475,00 درهم</td></tr>
+              <tr><td data-label="مبلغ الكريدي">10.000 درهم</td><td data-label="المدة">24 شهراً</td><td class="mnt" data-label="القسط الشهري">467,04 درهم</td><td class="tot" data-label="المجموع في النهاية">11.208,96 درهم</td><td class="extra" data-label="الزيادة فوق المبلغ الأصلي">1.208,96 درهم</td></tr>
+              <tr><td data-label="مبلغ الكريدي">20.000 درهم</td><td data-label="المدة">24 شهراً</td><td class="mnt" data-label="القسط الشهري">933,04 درهم</td><td class="tot" data-label="المجموع في النهاية">22.392,96 درهم</td><td class="extra" data-label="الزيادة فوق المبلغ الأصلي">2.392,96 درهم</td></tr>
             </tbody>
           </table>
+
+          <h4 class="salaf-h"><span class="p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></span>حاسبة كلفة الكريدي — شحال غادي تزاد عليك؟</h4>
+          <div class="salaf-calc">
+            <p class="salaf-calc-intro">اختار وحدة من <b>الصيغ الرسمية الثلاث</b> ديال بطاقة المنتج، وغادي يبان ليك فوراً: <b>القسط الشهري</b>، <b>المجموع اللي غادي تخلص في النهاية</b>، و<b>شحال غادي تزاد عليك فوق المبلغ الأصلي</b> (كلفة الكريدي).</p>
+            <div class="salaf-opts" role="group" aria-label="اختيار صيغة الكريدي">
+              <button type="button" class="salaf-opt on" data-salaf="0"><b>5.000 درهم</b><span>على 12 شهراً</span></button>
+              <button type="button" class="salaf-opt" data-salaf="1"><b>10.000 درهم</b><span>على 24 شهراً</span></button>
+              <button type="button" class="salaf-opt" data-salaf="2"><b>20.000 درهم</b><span>على 24 شهراً</span></button>
+            </div>
+            <div class="salaf-result" aria-live="polite">
+              <div class="sr-row sr-monthly"><span>القسط الشهري</span><b id="salaf-monthly">456,25 درهم</b></div>
+              <div class="sr-row"><span>المبلغ الأصلي (الكريدي)</span><b id="salaf-principal">5.000,00 درهم</b></div>
+              <div class="sr-row"><span>المجموع اللي غادي تخلص في النهاية</span><b id="salaf-total">5.475,00 درهم</b></div>
+              <div class="sr-row sr-extra"><span>شحال غادي تزاد عليك (كلفة الكريدي)</span><b id="salaf-extra">475,00 درهم</b></div>
+              <div class="sr-formula" id="salaf-formula">طريقة الحساب: 456,25 درهم × 12 شهراً = 5.475,00 درهم — والزيادة = المجموع − المبلغ الأصلي.</div>
+            </div>
+            <p class="salaf-calc-note"><b>ملاحظة:</b> هاد الأرقام <b>أمثلة رسمية من بطاقة المنتج</b> «ضمان سلف»، والكلفة النهائية كتأكد عند دراسة الملف عند <span class="lat">Salafin</span> (مصاريف الملف والتأمين حسب التعريفة الجارية).</p>
+          </div>
 
           <div class="salaf-cols">
             <div>
@@ -1729,6 +1780,49 @@
           });
         });
         calc();
+      })();
+    </script>
+    <script>
+      (function () {
+        // حاسبة كلفة كريدي «ضمان سلف» — الصيغ الرسمية الثلاث من بطاقة المنتج فقط، بلا أي رقم مخترع
+        var FORMULAS = [
+          { principal: 5000, months: 12, monthly: 456.25 },
+          { principal: 10000, months: 24, monthly: 467.04 },
+          { principal: 20000, months: 24, monthly: 933.04 }
+        ];
+        var monthlyEl = document.getElementById("salaf-monthly");
+        if (!monthlyEl) return;
+        var principalEl = document.getElementById("salaf-principal");
+        var totalEl = document.getElementById("salaf-total");
+        var extraEl = document.getElementById("salaf-extra");
+        var formulaEl = document.getElementById("salaf-formula");
+        var opts = document.querySelectorAll(".salaf-opt");
+
+        function fmtMAD(n) {
+          var fixed = (Math.round(n * 100) / 100).toFixed(2);
+          var parts = fixed.split(".");
+          var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+          return intPart + "," + parts[1];
+        }
+        function show(idx) {
+          var f = FORMULAS[idx];
+          var total = f.monthly * f.months;
+          var extra = total - f.principal;
+          monthlyEl.textContent = fmtMAD(f.monthly) + " درهم";
+          principalEl.textContent = fmtMAD(f.principal) + " درهم";
+          totalEl.textContent = fmtMAD(total) + " درهم";
+          extraEl.textContent = fmtMAD(extra) + " درهم";
+          formulaEl.textContent = "طريقة الحساب: " + fmtMAD(f.monthly) + " درهم × " + f.months + " شهراً = " + fmtMAD(total) + " درهم — والزيادة = المجموع − المبلغ الأصلي.";
+          opts.forEach(function (btn) {
+            btn.classList.toggle("on", Number(btn.getAttribute("data-salaf")) === idx);
+          });
+        }
+        opts.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            show(Number(btn.getAttribute("data-salaf")));
+          });
+        });
+        show(0);
       })();
     </script>
   </body>
